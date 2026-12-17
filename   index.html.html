@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>رحلة العلماء الصغار – مراجعة العلوم</title>
+<meta name="claude:search" content="لعبة تعليمية بالعربية لمراجعة العلوم للصف الثالث المتوسط الفصل الأول، بست مراحل: طبيعة العلم، تغيرات الأرض، أنشطة الخلية، الوراثة، تركيب الذرة، الجدول الدوري. أسئلة اختيار من متعدد مع نجوم وقلوب ونقاط، بتصميم مخبري داكن مناسب للجوال.">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#f3f7f6;--card:#fff;--ink:#12302f;--mute:#5b7473;--line:#cfe0dd;--acc:#0f9d8a;--acc2:#e8a31c;--ok:#1b9a4b;--bad:#d64545}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0c1f24;--card:#14323a;--ink:#e8f5f2;--mute:#93b5b0;--line:#25505a;--acc:#3ed6b8;--acc2:#ffc94d;--ok:#4cd27f;--bad:#ff7a7a}}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Geeza Pro","Segoe UI",Tahoma,sans-serif;line-height:1.6;min-height:100vh}
+main{max-width:520px;margin:0 auto;padding:14px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:16px;margin-bottom:12px}
+h1{font-size:1.5rem;margin:0 0 4px;font-weight:800}
+p{margin:0}.mute{color:var(--mute);font-size:.95rem}
+.stats{display:flex;justify-content:space-between;gap:8px;font-weight:700;flex-wrap:wrap}
+.bar{height:12px;border:2px solid var(--line);border-radius:9px;overflow:hidden;margin-top:10px}
+.bar i{display:block;height:100%;width:0;background:var(--acc);transition:width .4s}
+button{font:inherit;color:inherit;cursor:pointer}
+.stages{display:grid;gap:10px}
+.st{display:flex;align-items:center;gap:12px;text-align:right;width:100%;padding:14px;border-radius:16px;border:2px solid var(--line);background:var(--card);font-weight:700}
+.st:focus-visible,.opt:focus-visible,.go:focus-visible{outline:3px solid var(--acc2);outline-offset:2px}
+.st .e{font-size:1.7rem}.st small{display:block;color:var(--mute);font-weight:400}
+.st .s{margin-inline-start:auto;font-size:1.1rem;white-space:nowrap}
+.st[disabled]{opacity:.45;cursor:not-allowed}
+.track{position:relative;height:44px;border-bottom:3px dashed var(--line);margin:6px 0 14px}
+.runner{position:absolute;bottom:2px;font-size:1.9rem;transition:right .5s;transform:scaleX(-1)}
+.flag{position:absolute;bottom:2px;left:0;font-size:1.7rem}
+.q{font-size:1.25rem;font-weight:800;margin-bottom:12px}
+.opts{display:grid;gap:9px}
+.opt{width:100%;text-align:right;padding:13px 14px;border-radius:14px;border:2px solid var(--line);background:transparent;font-weight:700;font-size:1.05rem}
+.opt.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 20%,transparent)}
+.opt.no{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 20%,transparent)}
+.go{margin-top:12px;width:100%;padding:13px;border:0;border-radius:14px;background:var(--acc);color:#04201b;font-weight:800;font-size:1.1rem}
+.fb{margin-top:10px;font-weight:700;min-height:1.6em}
+.link{background:none;border:0;color:var(--mute);text-decoration:underline;padding:6px 0}
+.big{font-size:3rem;text-align:center}
+.hide{display:none}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<section class="card">
+  <h1>🔬 رحلة العلماء الصغار</h1>
+  <p class="mute">مراجعة شاملة للعلوم – الصف الثالث المتوسط – الفصل الأول – عام ١٤٤٨هـ</p>
+  <div class="stats" style="margin-top:10px"><span id="hearts">❤️❤️❤️</span><span>⭐ النجوم: <b id="stars">0</b></span><span>🏅 النقاط: <b id="pts">0</b></span></div>
+  <div class="bar" aria-hidden="true"><i id="prog"></i></div>
+  <p class="mute" id="progTxt" style="margin-top:4px"></p>
+</section>
+<section id="menu" class="card"><p class="mute" style="margin-bottom:12px"><b>طريقة اللعب:</b> تُختار مرحلة ثم يُجاب عن أسئلتها. كل إجابة صحيحة تمنح ١٠ نقاط وتُظهر جملة شرح قصيرة، وكل إجابة خاطئة تُنقص قلبًا. بإنهاء المرحلة تُكسب نجوم وتُفتح المرحلة التالية.</p><div class="stages" id="stages"><p class="mute">⏳ جارٍ تحميل المراحل… إن بقيت هذه الرسالة فالشيفرة لا تعمل في هذا العارض.</p></div></section>
+<section id="play" class="card hide">
+  <div class="track" aria-hidden="true"><span class="runner" id="runner">🏃</span><span class="flag">🏁</span></div>
+  <p class="mute" id="stName"></p>
+  <p class="q" id="q"></p>
+  <div class="opts" id="opts"></div>
+  <p class="fb" id="fb" role="status"></p>
+  <button class="go hide" id="next">التالي</button>
+  <button class="link" id="back">العودة للمراحل</button>
+</section>
+<section id="end" class="card hide" style="text-align:center">
+  <div class="big" id="endIcon"></div>
+  <h1 id="endT"></h1><p class="mute" id="endP"></p>
+  <button class="go" id="endBtn">العودة للمراحل</button>
+</section>
+<section class="card" style="text-align:center"><p style="font-weight:800">✨ إعداد المعلمة: دينا الاسمري</p><p class="mute">متوسطة ١١٥</p></section>
+</main>
+<script>
+(function(){try{
+var S=[
+{n:"طبيعة العلم",e:"🧪",q:[
+["أسلوب العلم هو:",["خطوات منظمة لحل المشكلات والإجابة عن الأسئلة","اختيار الإجابة المتوقعة فقط","جمع الأدوات في المختبر","حفظ الحقائق العلمية"],"أسلوب العلم ذو خطوات منظمة لحل المشكلات (دليل الفصل ١)."],
+["فكرة يمكن اختبارها ولا تدعم التجارب أحيانًا صحتها تسمى:",["فرضية","قانونًا","ملاحظة","وحدة قياس"],"الفرضية فكرة يمكن اختبارها، وإن لم تدعمها التجارب توضع فرضية جديدة."],
+["تتضمن التجربة المخطط لها جيدًا:",["عينة ضابطة وتغيير عامل واحد فقط","تغيير كل العوامل معًا","عدم تسجيل البيانات","تجربة واحدة بلا مقارنة"],"تغيير عامل واحد فقط يثبّت العوامل الأخرى."],
+["تعمل النماذج على توفير المال والوقت عن طريق:",["تجسيد المفاهيم والأفكار","استبدال التجربة تمامًا","تغيير النتائج","إلغاء الملاحظة"],"النماذج تجسد المفاهيم، لكنها لا تحل محل التجريب تمامًا."],
+["يمكن الإجابة عن الأسئلة العلمية بالبحث:",["الوصفي أو التجريبي","الخيالي فقط","العشوائي","الشخصي فقط"],"البحث الوصفي أو التجريبي."],
+["الحاسوب مثال على:",["أداة تقنية","فرضية","ظاهرة طبيعية","وحدة قياس"],"التقنية تطبيق العلم لصناعة أدوات ومنتجات نستخدمها يوميًا."]]},
+{n:"تغيرات الأرض",e:"🌋",q:[
+["تحدث الزلازل عندما:",["تتجاوز الإجهادات حد مرونة الصخور فتنكسر","تهب الرياح الشديدة","يزداد المطر","يرتفع المد"],"إذا تجاوزت الإجهادات حد المرونة تكسرت الصخور."],
+["الموجات الزلزالية التي تنتشر على امتداد سطح الأرض:",["الموجات السطحية","الموجتان P و S","موجات الضوء","الموجات الصوتية فقط"],"P وS تنتشران داخل الأرض، والسطحية على امتداد السطح."],
+["يُقاس الزلزال بقوته ويُقصد بها:",["مقدار الطاقة المتحررة","مقدار الدمار","عدد السكان","ارتفاع المباني"],"القوة طاقة متحررة، والشدة مقدار الدمار."],
+["أنواع البراكين الثلاثة:",["الدرعية والمخروطية والمركبة","الدرعية والنهرية والجبلية","المخروطية والرملية والمائية","المركبة والصخرية والساحلية"],"الدرعي والمخروطي والمركب."],
+["جبل القدر شمال المدينة المنورة بركان من النوع:",["المركب","الدرعي","المخروطي الرملي","الجليدي"],"جبل القدر بركان مركب."],
+["ترتبط مواقع البراكين ومراكز الزلازل بـ:",["حدود الصفائح","قمم الجبال فقط","الصحارى","الأنهار"],"معظم الزلازل عند حدود الصفائح المتقاربة والمتباعدة والجانبية."]]},
+{n:"أنشطة الخلية",e:"🦠",q:[
+["تتحكم في المواد الداخلة إلى الخلية والخارجة منها:",["النفاذية الاختيارية للغشاء الخلوي","النواة وحدها","الجدار فقط","الفجوة"],"الغشاء الخلوي انتقائي النفاذية."],
+["الخاصية الأسموزية هي انتشار:",["الماء عبر الغشاء الخلوي","الغازات في الجو","الضوء في الخلية","البروتينات فقط"],"الأسموزية انتشار الماء عبر الغشاء."],
+["العملية التي تستهلك فيها الخلايا الطاقة لنقل المواد:",["النقل النشط","الانتشار","الأسموزية","التبخر"],"النقل النشط يستهلك طاقة الخلية."],
+["العملية التي تستهلك الأكسجين وتحرر الطاقة المخزنة في الطعام:",["التنفس الخلوي","البناء الضوئي","التخمر","الأسموزية"],"التنفس الخلوي ينتج الطاقة وثاني أكسيد الكربون والماء."],
+["يحدث الانقسام المتساوي في أربعة أطوار بالترتيب:",["التمهيدي، الاستوائي، الانفصالي، النهائي","الاستوائي، التمهيدي، النهائي، الانفصالي","النهائي، التمهيدي، الاستوائي، الانفصالي","الانفصالي، الاستوائي، التمهيدي، النهائي"],"التمهيدي ثم الاستوائي ثم الانفصالي ثم النهائي."],
+["ينتج عن الانقسام المنصف:",["أربع خلايا جنسية أحادية المجموعة الكروموسومية","خليتان متماثلتان","خلية واحدة","ست خلايا جسمية"],"الانقسام المنصف يحدث في أعضاء التكاثر."],
+["تتكون دورة حياة الخلية من:",["النمو والانقسام الخلوي","التنفس والبناء الضوئي","الولادة والموت فقط","الأسموزية والانتشار"],"النمو والانقسام الخلوي."]]},
+{n:"الوراثة",e:"🧬",q:[
+["جزيء DNA يتكون من:",["سلسلتين حلزونيتين من السكر والفوسفات والقواعد النيتروجينية","سلسلة واحدة مستقيمة من الدهون","بروتينات فقط","ماء وأملاح"],"DNA جزيء ضخم من سلسلتين حلزونيتين."],
+["الجين هو:",["قطعة من DNA مسؤولة عن تصنيع بروتين محدد","خلية كاملة","عضية في الخلية","نوع من الغذاء"],"الجين قطعة من DNA تصنع بروتينًا محددًا."],
+["تسمى التغيرات الدائمة في DNA:",["الطفرات","الأليلات","النسخ","التبادل"],"الطفرات تغيرات دائمة في DNA."],
+["أنواع RNA الثلاثة:",["mRNA وrRNA وtRNA","DNA وmRNA وATP","tRNA وATP وNaCl","rRNA وDNA وCO2"],"mRNA الرسول، rRNA الرايبوسومي، tRNA الناقل."],
+["يعود الفضل في تحديد القوانين الأساسية لعلم الوراثة إلى:",["مندل","داروين","نيوتن","باستور"],"مندل وضع القوانين الأساسية لعلم الوراثة."],
+["الجين الذي تظهر صفته مع وجود جين متقابل آخر يسمى:",["سائدًا","متنحيًا","طافرًا","ضابطًا"],"بعض الجينات المتقابلة سائدة وبعضها متنحٍّ."]]},
+{n:"تركيب الذرة",e:"⚛️",q:[
+["افترض دالتون أن الذرة:",["كرة من المادة","تحوي إلكترونات","ذات نواة صغيرة","سحابة إلكترونية"],"دالتون: الذرة كرة من المادة."],
+["اكتشف طومسون أن الذرات تحوي:",["إلكترونات","نيوترونات فقط","أشعة جاما","جزيئات الماء"],"طومسون اكتشف الإلكترونات."],
+["افترض رذرفورد أن معظم كتلة الذرة وشحنتها الموجبة تتركز في:",["نواة صغيرة جدًا في المركز","السحابة الإلكترونية","المدارات","سطح الذرة"],"نموذج رذرفورد: النواة في مركز الذرة."],
+["في النموذج الحديث تتكون النواة من:",["نيوترونات وبروتونات محاطة بسحابة إلكترونية","إلكترونات فقط","بروتونات فقط","جسيمات ألفا"],"النواة نيوترونات وبروتونات، والإلكترونات في سحابة حولها."],
+["العدد الذري هو عدد:",["البروتونات في النواة","النيوترونات","الإلكترونات فقط","الجزيئات"],"العدد الذري هو عدد البروتونات في النواة."],
+["النظائر ذرات للعنصر نفسه تختلف في عدد:",["النيوترونات","البروتونات","اسم العنصر","رقمه الذري"],"لها أعداد نيوترونات مختلفة وكتل مختلفة."],
+["عمر النصف مقياس لـ:",["معدل تحلل النواة","حجم الذرة","عدد البروتونات","كتلة الإلكترون"],"عمر النصف مقياس لمعدل تحلل النواة."]]},
+{n:"الجدول الدوري",e:"🧱",q:[
+["رُتبت العناصر في الجدول الدوري وفق:",["أعدادها الذرية","ألوانها","حالتها فقط","أسمائها"],"رُتبت بحسب أعدادها الذرية."],
+["تسمى العناصر المتشابهة الخصائص في عمود واحد:",["مجموعة أو عائلة","دورة","فلزات انتقالية","أيونات"],"الأعمدة الرأسية مجموعات."],
+["تتغير خصائص العناصر تدريجيًا كلما انتقلنا أفقيًا في:",["الدورات","المجموعات","اللانثانيدات","الأعمدة"],"الصفوف الأفقية تسمى دورات."],
+["تقسم عناصر الجدول الدوري إلى:",["عناصر ممثلة وعناصر انتقالية","فلزات فقط","غازات فقط","عناصر طبيعية فقط"],"ممثلة وانتقالية."],
+["الهالوجينات هي عناصر المجموعة:",["السابعة عشرة","الأولى","الثانية","الثامنة عشرة"],"الهالوجينات في المجموعة ١٧."],
+["عناصر المجموعة الثانية مقارنة بالأولى:",["أقل نشاطًا","أكثر نشاطًا","غير فلزية","غازات"],"عناصر المجموعة الثانية أقل نشاطًا."],
+["من خصائص النحاس والذهب والفضة:",["غير نشطة وليّنة وقابلة للسحب والطرق","شديدة النشاط","غازات خاملة","مشعة"],"عناصر انتقالية لينة وقابلة للسحب والطرق."]]}
+];
+var $=function(i){return document.getElementById(i)};
+var best=S.map(function(){return 0}),pts=0,hearts=3,cur=0,qi=0,order=[],got=0,locked=false;
+function sh(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+function show(id){["menu","play","end"].forEach(function(x){$(x).classList.toggle("hide",x!==id)})}
+function stats(){var t=best.reduce(function(a,b){return a+b},0);$("stars").textContent=t;$("pts").textContent=pts;
+$("hearts").textContent="❤️".repeat(hearts)+"🖤".repeat(3-hearts);
+var d=best.filter(function(b){return b>0}).length;$("prog").style.width=(d/S.length*100)+"%";$("progTxt").textContent="أنجزت "+d+" من "+S.length+" مراحل"}
+function menu(){stats();$("stages").innerHTML="";S.forEach(function(s,i){var b=document.createElement("button");b.className="st";
+var open=i===0||best[i-1]>0;b.disabled=!open;
+b.innerHTML='<span class="e">'+(open?s.e:"🔒")+'</span><span>'+(i+1)+". "+s.n+'<small>'+s.q.length+' أسئلة</small></span><span class="s">'+"⭐".repeat(best[i])+"</span>";
+b.onclick=function(){start(i)};$("stages").appendChild(b)});show("menu")}
+function start(i){cur=i;qi=0;got=0;hearts=3;stats();$("stName").textContent="المرحلة "+(i+1)+": "+S[i].n;show("play");ask()}
+function ask(){locked=false;$("fb").textContent="";$("next").classList.add("hide");
+var q=S[cur].q[qi];$("q").textContent=q[0];$("runner").style.right=(qi/S[cur].q.length*85)+"%";
+var box=$("opts");box.innerHTML="";sh(q[1].map(function(t,k){return[t,k===0]})).forEach(function(o){
+var b=document.createElement("button");b.className="opt";b.textContent=o[0];if(/^[A-Za-z0-9 :]+$/.test(o[0]))b.dir="ltr",b.style.textAlign="center";
+b.onclick=function(){pick(b,o[1])};box.appendChild(b)})}
+function pick(b,ok){if(locked)return;
+if(ok){locked=true;b.classList.add("ok");got++;pts+=10;$("fb").textContent="✅ أحسنت! +١٠ نقاط. "+S[cur].q[qi][2];$("next").textContent=qi===S[cur].q.length-1?"إنهاء المرحلة":"التالي";$("next").classList.remove("hide");$("next").focus()}
+else{b.classList.add("no");b.disabled=true;hearts--;$("fb").textContent="❌ حاول مرة أخرى";
+if(hearts<=0){locked=true;finish(false)}}stats()}
+$("next").onclick=function(){qi++;if(qi>=S[cur].q.length)finish(true);else ask()};
+function finish(win){$("runner").style.right="85%";var n=S.length;
+if(win){var st=hearts>=3?3:hearts===2?2:1;if(st>best[cur])best[cur]=st;stats();
+var all=best.every(function(b){return b>0});
+$("endIcon").textContent=all?"🏆":"🎉";$("endT").textContent=all?"أكملت المراجعة الشاملة!":"أنهيت المرحلة!";
+$("endP").textContent="حصلت على "+"⭐".repeat(st)+" ونقاطك "+pts+(all?" — أنت عالم صغير متميز!":"")}
+else{$("endIcon").textContent="🔁";$("endT").textContent="انتهت القلوب";$("endP").textContent="راجع الدرس وأعد المحاولة، المرحلة تنتظرك."}
+$("endBtn").textContent=win?"العودة للمراحل":"إعادة المرحلة";$("endBtn").onclick=win?menu:function(){start(cur)};show("end")}
+$("back").onclick=function(){hearts=3;menu()};
+menu();
+}catch(err){var st=document.getElementById('stages');if(st)st.textContent='تعذّر التشغيل: '+err.message}})();
+</script>
+</body>
+</html>
